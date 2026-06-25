@@ -118,6 +118,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       };
     } else {
       // Local mode
+      const storedUsers = JSON.parse(localStorage.getItem('expenseflow_registered_users') || '[]');
+      if (storedUsers.length === 0) {
+        const demoUser = {
+          id: 'usr-demo',
+          email: 'demo@example.com',
+          password: 'password123',
+          full_name: 'Demo Account',
+        };
+        storedUsers.push(demoUser);
+        localStorage.setItem('expenseflow_registered_users', JSON.stringify(storedUsers));
+        
+        // Seed default categories and expenses in localStorage
+        const cats = seedDefaultCategories('usr-demo');
+        localStorage.setItem('expenseflow_categories', JSON.stringify(cats));
+
+        const exps = seedExpenses('usr-demo', cats);
+        localStorage.setItem('expenseflow_expenses', JSON.stringify(exps));
+      }
+
       const localUser = MockDatabase.getCurrentUser();
       if (localUser) {
         setUser(localUser);

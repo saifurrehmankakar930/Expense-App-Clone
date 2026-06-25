@@ -39,6 +39,16 @@ export const Login: React.FC = () => {
     },
   });
 
+  const handleDemoSignIn = async () => {
+    setApiError(null);
+    try {
+      await login('demo@example.com', 'password123');
+      navigate('/');
+    } catch (err: any) {
+      setApiError(err.message || 'Failed to initialize demo session. Please try again.');
+    }
+  };
+
   const onSubmitForm = async (values: LoginFormValues) => {
     setApiError(null);
     try {
@@ -165,6 +175,16 @@ export const Login: React.FC = () => {
               <span>{isSubmitting ? 'Signing In...' : 'Sign In'}</span>
               <LogIn className="h-4 w-4" />
             </button>
+
+            {connectionMode === 'local' && (
+              <button
+                type="button"
+                onClick={handleDemoSignIn}
+                className="w-full mt-2 flex items-center justify-center gap-2 bg-[#0a0a0a] hover:bg-[#151515] border border-emerald-500/20 hover:border-[#10b981]/50 text-[#10b981] font-bold py-3 px-4 rounded-lg text-xs transition-all active:scale-[0.98] cursor-pointer"
+              >
+                <span>Instant Demo Login (One-Click)</span>
+              </button>
+            )}
           </form>
 
           {/* Divider */}
