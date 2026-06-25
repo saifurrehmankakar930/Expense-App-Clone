@@ -1,0 +1,6 @@
+{
+  "name": "ExpenseFlow",
+  "description": "A highly-polished personal finance and expense tracker built with React, Vite, Tailwind CSS, and Supabase.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
